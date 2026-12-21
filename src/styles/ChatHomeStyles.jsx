@@ -9,9 +9,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: '#17181C',
     minHeight: '100%',
+    position: 'relative',
   },
 
-  // Left navigation (desktop)
+  // Desktop navigation
   sidebar: {
     width: 68,
     backgroundColor: '#111216',
@@ -42,7 +43,7 @@ const styles = StyleSheet.create({
     fontSize: 21,
   },
 
-  // Chat history
+  // Desktop chat history
   chatSidebar: {
     width: 260,
     backgroundColor: '#1D1E23',
@@ -88,6 +89,57 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     marginBottom: 15,
     padding: 8,
+  },
+
+  // Mobile overlay
+  mobileOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 100,
+    elevation: 20,
+  },
+
+  mobileBlur: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+
+  mobileBackdrop: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0,0,0,0.45)',
+  },
+
+  // Mobile drawer
+  mobileDrawer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    width: '78%',
+    maxWidth: 320,
+    backgroundColor: '#1D1E23',
+    padding: 20,
+    borderRightWidth: 1,
+    borderRightColor: '#303138',
+    zIndex: 2,
+    elevation: 22,
+  },
+
+  mobileDrawerHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 25,
   },
 
   // Main workspace
