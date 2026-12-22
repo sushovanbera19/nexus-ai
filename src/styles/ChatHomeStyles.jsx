@@ -1,256 +1,360 @@
-
 import { StyleSheet } from 'react-native';
 
-const styles = StyleSheet.create({
+import { maxChatWidth, maxHomeWidth, radius, spacing } from './Layout';
 
-  // Main screen
-  container: {
-    flex: 1,
-    flexDirection: 'row',
-    backgroundColor: '#17181C',
-    minHeight: '100%',
-    position: 'relative',
-  },
+// Styles for the chat page: header, welcome screen and messages
+const createStyles = (colors) => StyleSheet.create({
 
-  // Desktop navigation
-  sidebar: {
-    width: 68,
-    backgroundColor: '#111216',
-    alignItems: 'center',
-    paddingTop: 25,
-    gap: 25,
-    borderRightWidth: 1,
-    borderRightColor: '#292A30',
-  },
+    // Main screen
+    container: {
+        flex: 1,
+        minHeight: 0,
+        backgroundColor: colors.background,
+    },
 
-  logo: {
-    color: '#4285F4',
-    fontSize: 30,
-    marginBottom: 10,
-  },
+    body: {
+        flex: 1,
+        minHeight: 0,
+    },
 
-  navItem: {
-    width: 42,
-    height: 42,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 12,
-    backgroundColor: '#1D1E23',
-  },
+    // ---------- Header ----------
 
-  navText: {
-    color: '#D5D6DC',
-    fontSize: 21,
-  },
+    headerLeft: {
+        flex: 1,
+        minWidth: 0,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+    },
 
-  // Desktop chat history
-  chatSidebar: {
-    width: 260,
-    backgroundColor: '#1D1E23',
-    padding: 20,
-    borderRightWidth: 1,
-    borderRightColor: '#303138',
-  },
+    headerTitleContainer: {
+        flex: 1,
+        minWidth: 0,
+    },
 
-  brand: {
-    color: '#FFFFFF',
-    fontSize: 23,
-    fontWeight: 'bold',
-    marginBottom: 25,
-  },
+    headerTitleRow: {
+        flexShrink: 1,
+        minWidth: 0,
+    },
 
-  search: {
-    backgroundColor: '#292A30',
-    color: '#FFFFFF',
-    padding: 13,
-    borderRadius: 10,
-    marginBottom: 25,
-    fontSize: 14,
-  },
+    headerText: {
+        color: colors.text,
+        fontSize: 18,
+        lineHeight: 24,
+        fontWeight: '600',
+        letterSpacing: -0.2,
+    },
 
-  sectionTitle: {
-    color: '#888A95',
-    fontSize: 13,
-    marginBottom: 12,
-  },
+    mobileHeaderText: {
+        fontSize: 16,
+        lineHeight: 21,
+    },
 
-  chatItem: {
-    padding: 13,
-    borderRadius: 9,
-    marginBottom: 5,
-  },
+    headerProject: {
+        marginLeft: 6,
+    },
 
-  chatText: {
-    color: '#D5D6DC',
-    fontSize: 14,
-  },
+    // ---------- Model selector ----------
 
-  closeMenu: {
-    alignSelf: 'flex-end',
-    marginBottom: 15,
-    padding: 8,
-  },
+    modelButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+        minHeight: 40,
+        paddingHorizontal: 12,
+        borderRadius: 10,
+        borderWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: colors.surface,
+    },
 
-  // Mobile overlay
-  mobileOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    zIndex: 100,
-    elevation: 20,
-  },
+    modelButtonHover: {
+        backgroundColor: colors.surfaceHover,
+    },
 
-  mobileBlur: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
+    modelText: {
+        color: colors.text,
+        fontSize: 14.5,
+        fontWeight: '600',
+    },
 
-  mobileBackdrop: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0,0,0,0.45)',
-  },
+    // On phones the model sits under the chat name
+    modelButtonSmall: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        alignSelf: 'flex-start',
+        gap: 4,
+        minHeight: 30,
+        minWidth: 60,
+        borderRadius: 6,
+    },
 
-  // Mobile drawer
-  mobileDrawer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    bottom: 0,
-    width: '78%',
-    maxWidth: 320,
-    backgroundColor: '#1D1E23',
-    padding: 20,
-    borderRightWidth: 1,
-    borderRightColor: '#303138',
-    zIndex: 2,
-    elevation: 22,
-  },
+    modelTextSmall: {
+        color: colors.textSecondary,
+        fontSize: 13.5,
+        fontWeight: '500',
+    },
 
-  mobileDrawerHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 25,
-  },
+    // ---------- Messages ----------
 
-  // Main workspace
-  main: {
-    flex: 1,
-    padding: 24,
-    justifyContent: 'space-between',
-    minWidth: 0,
-  },
+    messagesArea: {
+        flex: 1,
+        minHeight: 0,
+    },
 
-  // Header
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
+    messagesScroll: {
+        flex: 1,
+    },
 
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
+    messages: {
+        width: '100%',
+        maxWidth: maxChatWidth,
+        alignSelf: 'center',
+        paddingHorizontal: spacing.xl,
+        paddingTop: spacing.xl,
+        paddingBottom: spacing.sm,
+    },
 
-  headerText: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: '600',
-  },
+    messagesMobile: {
+        paddingHorizontal: spacing.lg,
+        paddingTop: spacing.lg,
+    },
 
-  model: {
-    color: '#D5D6DC',
-    backgroundColor: '#292A30',
-    paddingVertical: 11,
-    paddingHorizontal: 14,
-    borderRadius: 9,
-    fontSize: 14,
-  },
+    jumpButton: {
+        position: 'absolute',
+        bottom: 12,
+        alignSelf: 'center',
+        borderRadius: radius.pill,
+        backgroundColor: colors.surface,
+        boxShadow: colors.shadow,
+    },
 
-  menuButton: {
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#292A30',
-    borderRadius: 10,
-  },
+    // The picture of "Create image"
+    replyPictureFrame: {
+        width: '100%',
+        maxWidth: 420,
+        aspectRatio: 4 / 3,
+        borderRadius: 14,
+        marginTop: 12,
+        overflow: 'hidden',
+    },
 
-  // Welcome section
-  welcome: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 10,
-  },
+    replyPicture: {
+        width: '100%',
+        height: '100%',
+    },
 
-  welcomeIcon: {
-    color: '#4285F4',
-    fontSize: 55,
-    marginBottom: 15,
-  },
+    // ---------- One message in the thread ----------
+    // On the left is a dot, and a line that goes on to the next message
 
-  title: {
-    color: '#FFFFFF',
-    fontSize: 30,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
+    threadRow: {
+        flexDirection: 'row',
+        gap: 18,
+    },
 
-  subtitle: {
-    color: '#999BA5',
-    fontSize: 15,
-    marginTop: 10,
-    textAlign: 'center',
-  },
+    threadRowMobile: {
+        gap: 11,
+    },
 
-  // Message composer
-  bottom: {
-    backgroundColor: '#292A30',
-    borderRadius: 16,
-    padding: 15,
-    borderWidth: 1,
-    borderColor: '#3A3B43',
-    width: '100%',
-    maxWidth: 850,
-    alignSelf: 'center',
-  },
+    threadSide: {
+        width: 28,
+        alignItems: 'center',
+    },
 
-  messageInput: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    minHeight: 45,
-    maxHeight: 130,
-    textAlignVertical: 'top',
-    paddingTop: 8,
-  },
+    threadSideMobile: {
+        width: 22,
+    },
 
-  sendButton: {
-    backgroundColor: '#4285F4',
-    width: 40,
-    height: 40,
-    borderRadius: 11,
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignSelf: 'flex-end',
-  },
+    threadDotBox: {
+        height: 28,
+        justifyContent: 'center',
+    },
 
-  sendText: {
-    color: '#FFFFFF',
-    fontSize: 23,
-    fontWeight: 'bold',
-  },
+    threadDot: {
+        width: 9,
+        height: 9,
+        borderRadius: 5,
+        backgroundColor: colors.textMuted,
+    },
 
+    threadLine: {
+        flex: 1,
+        width: 1,
+        marginVertical: 6,
+        backgroundColor: colors.border,
+    },
+
+    threadBody: {
+        flex: 1,
+        minWidth: 0,
+        gap: 8,
+        paddingBottom: 26,
+    },
+
+    threadHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+        minHeight: 28,
+    },
+
+    threadName: {
+        color: colors.text,
+        fontSize: 14.5,
+        fontWeight: '600',
+    },
+
+    threadDetail: {
+        color: colors.textMuted,
+        fontSize: 13.5,
+        flexShrink: 1,
+    },
+
+    userText: {
+        color: colors.text,
+        fontSize: 16.5,
+        lineHeight: 25,
+        fontWeight: '600',
+    },
+
+    stoppedNote: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 7,
+    },
+
+    stoppedText: {
+        color: colors.textMuted,
+        fontSize: 14,
+    },
+
+    // Copy, Edit and Regenerate under a message
+    actions: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: 2,
+    },
+
+    actionsLeft: {
+        marginLeft: -8,
+    },
+
+    action: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        minHeight: 32,
+        paddingHorizontal: 8,
+        borderRadius: 8,
+    },
+
+    actionHover: {
+        backgroundColor: colors.surfaceHover,
+    },
+
+    actionText: {
+        color: colors.textMuted,
+        fontSize: 13,
+        fontWeight: '500',
+    },
+
+    // Changing a message you already sent
+    editBox: {
+        width: '100%',
+        gap: 12,
+        padding: 14,
+        borderRadius: radius.lg,
+        borderWidth: 1,
+        borderColor: colors.accentBorder,
+        backgroundColor: colors.surface,
+    },
+
+    editInput: {
+        color: colors.text,
+        fontSize: 16,
+        lineHeight: 24,
+        padding: 0,
+        outlineStyle: 'solid',
+        outlineWidth: 0,
+        textAlignVertical: 'top',
+    },
+
+    editFooter: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        gap: 8,
+    },
+
+    editNote: {
+        flex: 1,
+        minWidth: 180,
+        color: colors.textMuted,
+        fontSize: 13,
+        lineHeight: 18,
+    },
+
+    // Three dots while the reply is being prepared
+    typingDots: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 5,
+        height: 25,
+    },
+
+    typingDot: {
+        width: 8,
+        height: 8,
+        borderRadius: 4,
+        backgroundColor: colors.accent,
+    },
+
+    noReply: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: 12,
+    },
+
+    // ---------- Message box wrapper ----------
+
+    bottom: {
+        width: '100%',
+        maxWidth: maxChatWidth,
+        alignSelf: 'center',
+        paddingHorizontal: spacing.xl,
+        paddingBottom: spacing.md,
+        gap: 8,
+    },
+
+    bottomMobile: {
+        paddingHorizontal: spacing.md,
+        paddingBottom: 8,
+    },
+
+    bottomHome: {
+        maxWidth: maxHomeWidth,
+        paddingHorizontal: spacing.xxl,
+    },
+
+    demoNote: {
+        color: colors.textMuted,
+        fontSize: 12.5,
+        lineHeight: 17,
+        textAlign: 'center',
+    },
+
+    // ---------- Loading ----------
+
+    loadingArea: {
+        flex: 1,
+        width: '100%',
+        maxWidth: maxChatWidth,
+        alignSelf: 'center',
+        padding: spacing.xl,
+    },
 });
 
-export default styles;
+export default createStyles;

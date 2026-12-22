@@ -1,204 +1,149 @@
-
-import React, { useState } from 'react';
+import React from 'react';
 
 import {
-    View,
-    Text,
-    TextInput,
-    Pressable,
-    useWindowDimensions,
+    KeyboardAvoidingView,
     ScrollView,
+    Text,
+    View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BlurView } from 'expo-blur';
-import { useRouter } from 'expo-router';
+// Components
+import ChatHeader from '../../components/chat/ChatHeader';
+import MessageInput from '../../components/chat/MessageInput';
+import MessageList from '../../components/chat/MessageList';
+import WelcomeScreen, { HomeContent } from '../../components/chat/WelcomeScreen';
 
-import styles from '../../styles/ChatHomeStyles';
+// Shared data
+import { useConversations, useIsReplying } from '../../context/ConversationContext';
+import { useLayout } from '../../context/LayoutContext';
+import { useThemedStyles } from '../../context/ThemeContext';
+import useAppData from '../../hooks/useAppData';
+import useProjects from '../../hooks/useProjects';
+import useResponsive from '../../hooks/useResponsive';
 
-export const ChatHome = () => {
+// Styles
+import createStyles from '../../styles/ChatHomeStyles';
+import createHomeStyles from '../../styles/HomeStyles';
+import { findModelName } from '../../utils/models';
+import { findProject } from '../../utils/projects';
 
-    const router = useRouter();
+const ChatHome = () => {
+    const styles = useThemedStyles(createStyles);
+    const homeStyles = useThemedStyles(createHomeStyles);
+    const insets = useSafeAreaInsets();
+    const { isMobile } = useResponsive();
+    const { openPage } = useLayout();
 
-    const { width } = useWindowDimensions();
+    // Shared conversation states
+    const {
+        activeChat,
+        activeAgent,
+        composer,
+        sendMessage,
+        editMessage,
+        regenerateReply,
+        stopReply,
+    } = useConversations();
 
-    const isMobile = width < 768;
+    const { projects } = useProjects();
+    const { data: models } = useAppData('models');
+    const { data: preferences } = useAppData('preferences');
 
-    const [menuVisible, setMenuVisible] = useState(false);
-    const [message, setMessage] = useState('');
+    const isReplying = useIsReplying(activeChat?.id);
+    const hasMessages = activeChat !== null;
+    const project = hasMessages ? null : findProject(projects, composer.projectId);
 
-    const chats = [
-        'AI Project Ideas',
-        'Python Learning',
-        'React Native',
-        'AWS Basics',
-    ];
+    // On a new chat the message box is under the greeting. Phones keep it at
+    // the bottom, close to your thumb.
+    const isHome = !hasMessages && !isMobile;
 
-    // Chat history content
-    const renderChatHistory = () => (
-        <>
-            <View style={styles.mobileDrawerHeader}>
-                <Text style={styles.brand}>Nexus AI</Text>
+    const getModelName = (modelId) => findModelName(models, modelId);
 
-                {isMobile && (
-                    <Pressable
-                        style={styles.closeMenu}
-                        onPress={() => setMenuVisible(false)}
-                    >
-                        <Text style={styles.navText}>✕</Text>
-                    </Pressable>
-                )}
-            </View>
-
-            <TextInput
-                placeholder="Search chats..."
-                placeholderTextColor="#888"
-                style={styles.search}
-            />
-
-            <Text style={styles.sectionTitle}>
-                Recent Chats
-            </Text>
-
-            <ScrollView>
-                {chats.map((chat, index) => (
-                    <Pressable
-                        key={index}
-                        style={styles.chatItem}
-                        onPress={() => {
-                            setMenuVisible(false);
-                            router.push('/conversation');
-                        }}
-                    >
-                        <Text style={styles.chatText}>
-                            {chat}
-                        </Text>
-                    </Pressable>
-                ))}
-            </ScrollView>
-        </>
+    const homeContent = (
+        <HomeContent
+            agent={activeAgent}
+            project={project}
+            showStarters={Boolean(preferences?.showSuggestions)}
+            onSelect={(text) => sendMessage({ text })}
+        />
     );
 
     return (
         <View style={styles.container}>
 
-            {/* Desktop Navigation */}
-            {!isMobile && (
-                <View style={styles.sidebar}>
+            {/* Header */}
+            <ChatHeader />
 
-                    <Text style={styles.logo}>✳</Text>
+            <KeyboardAvoidingView
+                behavior="padding"
+                style={[styles.body, { marginBottom: insets.bottom }]}
+            >
 
-                    <Pressable style={styles.navItem}>
-                        <Text style={styles.navText}>＋</Text>
-                    </Pressable>
+                {/* Conversation Messages */}
+                {hasMessages && (
+                    <MessageList
+                        key={activeChat.id}
+                        chat={activeChat}
+                        isReplying={isReplying}
+                        showTime={preferences?.showMessageTime !== false}
+                        getModelName={getModelName}
+                        onEdit={editMessage}
+                        onRegenerate={regenerateReply}
+                    />
+                )}
 
-                    <Pressable style={styles.navItem}>
-                        <Text style={styles.navText}>◷</Text>
-                    </Pressable>
+                {/* Welcome Screen */}
+                {isHome && <WelcomeScreen agent={activeAgent} project={project} />}
 
-                    <Pressable style={styles.navItem}>
-                        <Text style={styles.navText}>⚙</Text>
-                    </Pressable>
+                {!hasMessages && isMobile && (
+                    <ScrollView
+                        style={homeStyles.scroll}
+                        contentContainerStyle={homeStyles.scrollContentMobile}
+                        keyboardShouldPersistTaps="handled"
+                    >
+                        <WelcomeScreen agent={activeAgent} project={project} />
+                        {homeContent}
+                    </ScrollView>
+                )}
 
-                </View>
-            )}
-
-            {/* Desktop Chat History */}
-            {!isMobile && (
-                <View style={styles.chatSidebar}>
-                    {renderChatHistory()}
-                </View>
-            )}
-
-            {/* Main Workspace */}
-            <View style={styles.main}>
-
-                {/* Header */}
-                <View style={styles.header}>
-
-                    <View style={styles.headerLeft}>
-
-                        {isMobile && (
-                            <Pressable
-                                style={styles.menuButton}
-                                onPress={() => setMenuVisible(true)}
-                            >
-                                <Text style={styles.navText}>☰</Text>
-                            </Pressable>
-                        )}
-
-                        <Text style={styles.headerText}>
-                            New Chat
-                        </Text>
-
-                    </View>
-
-                    <Text style={styles.model}>
-                        GPT Model⌄
-                    </Text>
-
-                </View>
-
-                {/* Welcome Section */}
-                <View style={styles.welcome}>
-
-                    <Text style={styles.welcomeIcon}>✳</Text>
-
-                    <Text style={styles.title}>
-                        Hello, Welcome!
-                    </Text>
-
-                    <Text style={styles.subtitle}>
-                        How can I assist you today?
-                    </Text>
-
-                </View>
-
-                {/* Message Composer */}
-                <View style={styles.bottom}>
-
-                    <TextInput
-                        placeholder="Ask Nexus AI anything..."
-                        placeholderTextColor="#888"
-                        style={styles.messageInput}
-                        multiline
-                        value={message}
-                        onChangeText={setMessage}
+                {/* Reusable Message Input */}
+                <View
+                    style={[
+                        styles.bottom,
+                        isMobile && styles.bottomMobile,
+                        isHome && styles.bottomHome,
+                    ]}
+                >
+                    <MessageInput
+                        key={composer.key}
+                        initialText={composer.text}
+                        onSend={sendMessage}
+                        onStop={() => stopReply(activeChat.id)}
+                        isReplying={isReplying}
+                        placeholder={activeAgent
+                            ? `Ask ${activeAgent.name}...`
+                            : 'Ask Nexus AI anything...'}
+                        autoFocus={!isMobile}
+                        onOpenPrompts={() => openPage('/prompts')}
                     />
 
-                    <Pressable style={styles.sendButton}>
-                        <Text style={styles.sendText}>↑</Text>
-                    </Pressable>
-
+                    <Text style={styles.demoNote}>
+                        Demo mode: replies are samples. No AI model is connected yet.
+                    </Text>
                 </View>
 
-            </View>
+                {isHome && (
+                    <ScrollView
+                        style={homeStyles.scroll}
+                        contentContainerStyle={homeStyles.scrollContent}
+                        keyboardShouldPersistTaps="handled"
+                    >
+                        {homeContent}
+                    </ScrollView>
+                )}
 
-            {/* Mobile Sidebar Overlay */}
-            {isMobile && menuVisible && (
-
-                <View style={styles.mobileOverlay}>
-
-                    {/* Blurred background */}
-                    <BlurView
-                        intensity={35}
-                        tint="dark"
-                        style={styles.mobileBlur}
-                    />
-
-                    {/* Dark background - tap to close */}
-                    <Pressable
-                        style={styles.mobileBackdrop}
-                        onPress={() => setMenuVisible(false)}
-                    />
-
-                    {/* Sidebar Drawer */}
-                    <View style={styles.mobileDrawer}>
-                        {renderChatHistory()}
-                    </View>
-
-                </View>
-
-            )}
+            </KeyboardAvoidingView>
 
         </View>
     );
